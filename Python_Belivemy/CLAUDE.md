@@ -79,3 +79,13 @@ Garder ici une trace courte des demandes importantes (date + demande).
 - 2026-12-12 : README notion 67 — supprimer une clé (`del`, `pop`) ; `Part_5/key.py` revenu en 2 espaces (collage depuis le cours ?) → réindenté en 4, E111, W292.
 - 2026-12-12 : README notion 68 — tuples ; `Part_5/les_tuples.py` : variable `tuple` renommée `mon_tuple` (masquait la fonction native), W292.
 - 2026-12-12 : README notion 69 — muable / immuable ; correction de `Part_5/objt_immuable.py` (E114, E116, E501, W292, commentaires sur `lower()`).
+- 2026-12-13 : README — section « Packages à installer » ajoutée en tête (Faker, flake8, mypy).
+- 2026-12-13 : README « Part 6 » POO : notions 70 — classe / objet ; 71 — `__init__` / `self` ; 72 — attributs / méthodes. `Part_6/class.py` déjà propre (flake8 OK).
+- 2026-12-13 : README notion 73 — appeler une méthode (`objet.methode()` = `Classe.methode(objet)`) ; `Part_6/class.py` flake8 OK.
+- 2026-12-13 : README notions 74 — attribut de classe ; 75 — `@classmethod` / `cls` ; 76 — `@staticmethod`. `Part_6/class.py` : E501 corrigé (f-string coupée), « construite » → « construit », commentaire `@classmethod` corrigé.
+- 2026-12-13 : README notion 77 — `__str__`. `Part_6/class.py` : corrections précédentes réécrites par l'utilisateur en suivant le cours → réappliquées + E501 du `__str__`. L'utilisateur code au fil de la vidéo : des `print` supprimés ou des corrections écrasées sont normaux, ne pas le signaler, juste recorriger.
+- 2026-12-13 : nouveau fichier `Part_6/heritage.py` ; README notions 78 — héritage ; 79 — `super()`. Correction E501 (paramètres du `__init__` de `Chat` sur 2 lignes).
+- 2026-12-13 : README notion 80 — une classe par fichier. Fichiers d'héritage (`heritage.py`, `animal.py`, `chat.py`, `chien.py`, `main.py`) déplacés à sa demande dans `Part_6/heritage/` ; `class.py` reste dans `Part_6/`. E501 corrigé dans `chat.py`.
+- 2026-12-13 : README notion 81 — redéfinir une méthode (+ `super().manger()`). `heritage/chat.py` : E501 recorrigé.
+- 2026-12-13 : exercice « Qui veut gagner des millions » (`Part_6/Qui-veut-gagner-des-millions.py/`, un dossier) : `question.py` (30 questions fournies) formaté pour flake8 → 60 E501 corrigés par script (chaînes coupées entre parenthèses), données vérifiées identiques.
+- 2026-12-13 : quiz (dossier renommé `Qui-veut-gagner-des-millions/`, données dans `questions.py`, classe dans `question.py`) : affichage des objets expliqué (`__str__` vs `__init__`, liste → `__repr__`), boucle laissée à l'utilisateur. `ascii.py` (LOGO) : W291/W293 (espaces en fin de ligne) + E501 (« GAGNER DES » 80 car. → écart réduit d'un espace).

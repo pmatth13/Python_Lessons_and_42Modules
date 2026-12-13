@@ -2,6 +2,16 @@
 
 Fil conducteur : notions vues, dans l'ordre (à développer plus tard).
 
+## Packages à installer
+
+| Package | Rôle | Installation |
+|---|---|---|
+| `Faker` | Génère de fausses données (Part 3, Part 4 : pendu) | `python -m pip install Faker` |
+| `flake8` | Vérifie le style PEP 8 | `python -m pip install flake8` |
+| `mypy` | Vérifie les annotations de type (Part 4) | `python -m pip install mypy` |
+
+Tout en une fois : `python -m pip install Faker flake8 mypy`. Les autres modules utilisés (`random`, `os`, `sys`) font partie de Python.
+
 ## Mémo C → Python
 
 | C | Python |
@@ -133,3 +143,20 @@ Choix de boucle : nombre de tours ou liste connus → `for` ; sinon (saisie vali
 ### Objets muables / immuables
 
 - [ ] **69. Muable / immuable** : tout est objet ; muables (modifiables sur place) : `list`, `dict` → `panier.append(...)` modifie la liste ; immuables : `str`, `int`, `float`, `bool`, `tuple` → `nom.lower()` renvoie une nouvelle chaîne, il faut réaffecter : `nom = nom.lower()`.
+
+## Part 6
+
+### Programmation orientée objet
+
+- [ ] **70. Classe / objet** : `class Utilisateur:` définit un modèle (≈ une `struct` C qui a aussi ses fonctions) ; `elon = Utilisateur("Elon", "...")` crée un objet (une instance) ; nom de classe en `PascalCase`.
+- [ ] **71. `__init__` / `self`** : `__init__` est appelée automatiquement à la création de l'objet ; `self` = l'objet en cours, 1er paramètre de chaque méthode, jamais passé à l'appel ; `self.pseudo = pseudo` crée un attribut.
+- [ ] **72. Attributs / méthodes** : `elon.personnes_suivies += 1` lit ou modifie l'attribut d'un objet, chaque objet a ses propres valeurs ; une méthode = une fonction définie dans la classe.
+- [ ] **73. Appeler une méthode** : `def ajouter_un_nouvel_abonne(self):` puis `elon.ajouter_un_nouvel_abonne()` ; c'est un raccourci pour `Utilisateur.ajouter_un_nouvel_abonne(elon)` → Python passe l'objet en `self` (la méthode modifie ainsi `self.abonnes` de cet objet).
+- [ ] **74. Attribut de classe** : variable déclarée dans la classe, hors `__init__` (`nombre_voitures_crees = 0`) → partagée par tous les objets ; on la modifie via la classe : `Voiture.nombre_voitures_crees += 1`.
+- [ ] **75. `@classmethod` / `cls`** : méthode qui reçoit la classe (`cls`) au lieu de l'objet (`self`) ; sert souvent de constructeur prêt à l'emploi : `return cls("tesla", ...)` puis `Voiture.tesla_model_3()`.
+- [ ] **76. `@staticmethod`** : méthode sans `self` ni `cls`, simple fonction rangée dans la classe ; appel `Voiture.recevoir_bilan()`.
+- [ ] **77. `__str__`** : méthode spéciale qui renvoie (`return`, pas `print`) le texte affiché par `print(objet)` ou `str(objet)` ; sans elle, `print` affiche `<__main__.Voiture object at 0x...>`.
+- [ ] **78. Héritage** : `class Chat(Animal):` → la classe enfant récupère les attributs et méthodes du parent (`tarzan.boire()` alors que `boire` est définie dans `Animal`) et peut en ajouter (`parler`, `aime_herbe_chat`).
+- [ ] **79. `super()`** : `super().__init__(...)` appelle le `__init__` du parent pour créer ses attributs, puis l'enfant ajoute les siens ; si l'enfant n'ajoute rien (ex. `Chien`), son `__init__` peut être supprimé.
+- [ ] **80. Une classe par fichier** : `animal.py`, `chat.py`, `chien.py` + `main.py` qui les utilise ; l'enfant importe son parent (`from animal import Animal`) ; lancer `python main.py` depuis le dossier des fichiers.
+- [ ] **81. Redéfinir une méthode** : l'enfant réécrit une méthode du parent sous le même nom (`boire` dans `Chat`) → c'est sa version qui est appelée ; `super().manger()` dans la nouvelle version appelle en plus celle du parent (compléter au lieu de remplacer).
