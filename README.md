@@ -1,2 +1,1 @@
-# Python_Lessons_and_42Modules
-Python notes and exercises from the Believemy Python course and the complete 42 Python Piscine.
+This repository gathers my Python learning work in one place. It covers the full Python course from Believemy and every module of the 42 Python Piscine.
