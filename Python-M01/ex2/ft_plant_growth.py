@@ -1,29 +1,29 @@
-class Plant():
+class Plant:
     def __init__(self, name: str, height: float, age: int,
-                 grow: float) -> None:
+                 growth_rate: float = 1.0) -> None:
         self.name = name
         self.height = height
-        self.age = age
-        self.grow = grow
+        self.days = age
+        self.growth_rate = growth_rate
 
-    def grow_rathe(self) -> None:
-        self.height += self.grow
+    def grow(self) -> None:
+        self.height += self.growth_rate
 
-    def old(self) -> None:
-        self.age += 1
+    def age(self) -> None:
+        self.days += 1
 
     def show(self) -> None:
-        print("=== Garden Plant Growth ===")
-        print(f"{self.name}: {self.height}cm, {self.age} days old")
-        start_height = self.height
-        for i in range(0, 7):
-            self.grow_rathe()
-            self.old()
-            print(f"=== Day {i + 1} ===")
-            print(f"{self.name}: {self.height:.1f}cm, {self.age} days old")
-        print(f"Growth this week: {round(self.height - start_height, 1)}cm")
+        print(f"{self.name}: {round(self.height, 1)}cm, {self.days} days old")
 
 
 if __name__ == "__main__":
-    p1 = Plant("Rose", 25.0, 30, 0.8)
-    p1.show()
+    rose = Plant("Rose", 25.0, 30, 0.8)
+    print("=== Garden Plant Growth ===")
+    rose.show()
+    start_height = rose.height
+    for day in range(0, 7):
+        rose.grow()
+        rose.age()
+        print(f"=== Day {day + 1} ===")
+        rose.show()
+    print(f"Growth this week: {round(rose.height - start_height, 1)}cm")
