@@ -160,3 +160,57 @@ Choix de boucle : nombre de tours ou liste connus → `for` ; sinon (saisie vali
 - [ ] **79. `super()`** : `super().__init__(...)` appelle le `__init__` du parent pour créer ses attributs, puis l'enfant ajoute les siens ; si l'enfant n'ajoute rien (ex. `Chien`), son `__init__` peut être supprimé.
 - [ ] **80. Une classe par fichier** : `animal.py`, `chat.py`, `chien.py` + `main.py` qui les utilise ; l'enfant importe son parent (`from animal import Animal`) ; lancer `python main.py` depuis le dossier des fichiers.
 - [ ] **81. Redéfinir une méthode** : l'enfant réécrit une méthode du parent sous le même nom (`boire` dans `Chat`) → c'est sa version qui est appelée ; `super().manger()` dans la nouvelle version appelle en plus celle du parent (compléter au lieu de remplacer).
+
+## Module 42 — Python-M01 (Code Cultivation)
+
+Notions du module, exercice par exercice (à développer plus tard). Fil rouge : une classe `Plant` qu'on enrichit à chaque exercice.
+
+### Règles générales du module
+
+- [ ] **82. Contraintes 42** : Python 3.10+, `flake8` sans erreur, annotations de type partout vérifiées par `mypy`, classes en `PascalCase` et fonctions/variables en `snake_case`, seules les fonctions listées dans « Authorized » (+ `class`, `def` et le bloc `if __name__`).
+
+### ex0 — Point d'entrée d'un programme
+
+- [ ] **83. `if __name__ == "__main__":`** : pourquoi ce bloc existe (fichier lancé directement vs importé), lien avec les imports.
+- [ ] **84. Shebang** : ligne `#!/usr/bin/env python3`, rendre un script exécutable (`chmod +x`, `./script.py`).
+
+### ex1 — Classe et objets
+
+- [ ] **85. Classe comme modèle** : une classe `Plant` au lieu de variables séparées par plante ; instancier plusieurs objets.
+- [ ] **86. Attributs d'instance / méthode `show()`** : données propres à chaque objet, méthode d'affichage.
+
+### ex2 — Méthodes qui modifient l'état
+
+- [ ] **87. Méthodes `grow()` / `age()`** : un objet modifie ses propres attributs ; comportements différents selon la plante (ex. `growth_rate`).
+- [ ] **88. Simulation dans le temps** : boucle `range()` sur des jours, calcul d'un écart (début/fin), `round()` et format `:.1f`.
+
+### ex3 — Constructeur
+
+- [ ] **89. `__init__` avec paramètres** : créer et initialiser en une seule ligne ; objet utilisable dès sa création ; valeurs par défaut.
+
+### ex4 — Encapsulation
+
+- [ ] **90. Convention « protégé »** : attribut `_height` (un `_`) ; différence avec le *name mangling* `__height` (non demandé ici).
+- [ ] **91. Getters / setters** : `get_height()`, `set_height()` ; accès contrôlé depuis l'extérieur.
+- [ ] **92. Validation des données** : refuser une valeur négative, message d'erreur depuis la classe, donnée inchangée ou valeur par défaut ; setter qui renvoie `bool`.
+
+### ex5 — Héritage
+
+- [ ] **93. Classes spécialisées** : `Flower`, `Tree`, `Vegetable` héritent de `Plant` ; ne pas dupliquer le code commun.
+- [ ] **94. `super()` dans `__init__`** : transmettre au parent ses paramètres, puis ajouter ses propres attributs.
+- [ ] **95. Redéfinir une méthode en complétant** : `show()` appelle `super().show()` puis affiche ses infos ; idem `grow()` / `age()` pour `Vegetable`.
+
+### ex6 — Garden Analytics (synthèse)
+
+- [ ] **96. `@staticmethod`** : méthode sans `self` ni `cls` (ex. « cet âge dépasse-t-il un an ? »), appelée via la classe.
+- [ ] **97. `@classmethod` comme constructeur alternatif** : `cls(...)` pour créer une plante « anonyme » ; type de retour entre guillemets (`-> "Plant"`, forward reference).
+- [ ] **98. Héritage sur plusieurs niveaux** : `Seed → Flower → Plant` ; `super()` remonte étage par étage ; passer les bons paramètres au parent **direct**.
+- [ ] **99. Classe imbriquée (nested class)** : une classe `_Stats` définie dans `Plant`, accès `Plant._Stats`.
+- [ ] **100. Composition** : un objet en contient un autre (`self._stats = Plant._Stats()`) ; « possède un » vs « est un » (héritage).
+- [ ] **101. Classe vs objet** : appeler une méthode sur l'objet fabriqué (`self._stats.add()`), pas sur la classe (`self._Stats.add(self)`).
+- [ ] **102. Compter des appels** : incrémenter un compteur une fois par appel de méthode (hors de la boucle) ; encapsulation des compteurs (méthodes `add_...` + `display`).
+- [ ] **103. Hériter d'une classe imbriquée** : `Tree._TreeStats(Plant._Stats)` ajoute un compteur et redéfinit `display()`.
+- [ ] **104. Piège mypy : type d'attribut** : garder une 2e référence bien typée (`self._tree_stats`) vers le même objet pour accéder aux méthodes propres à la sous-classe.
+- [ ] **105. Fonction libre** : fonction hors de toute classe, appelée `fonction(objet)` et non `objet.fonction()`.
+- [ ] **106. Polymorphisme** : même appel (`plant.display_stats()`), comportement différent selon l'objet ; pas besoin d'`isinstance`.
+- [ ] **107. Méthode publique de délégation** : `display_stats()` donne accès au privé `_stats` sans le toucher depuis l'extérieur.
