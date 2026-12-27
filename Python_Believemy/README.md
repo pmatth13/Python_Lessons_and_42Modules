@@ -243,3 +243,13 @@ Gestion des erreurs (exceptions), exercice par exercice. Fil rouge : un jardin c
 - [ ] **121. Message selon l'ordre des opérandes** : `"4" + 5` → `can only concatenate str (not "int") to str` ; `5 + "4"` → `unsupported operand type(s) for +: 'int' and 'str'` ; c'est l'opérande de gauche qui « décide » de l'opération.
 - [ ] **122. mypy vs exécution** : mypy détecte `"4" + 5` **avant** de lancer le programme (analyse statique), Python seulement en exécutant la ligne ; ici l'erreur mypy est gardée exprès car le but est de provoquer le `TypeError`.
 - [ ] **123. Variable de boucle** : dans `for number in operations:`, c'est `number` qui prend chaque élément, `operations` reste la liste entière ; `_` seulement si la variable ne sert pas ; nom au pluriel pour la liste, au singulier pour l'élément.
+
+### ex3 — Créer ses propres types d'erreurs
+
+- [ ] **124. Exception personnalisée** : une exception est une classe ; `class GardenError(Exception): pass` suffit à créer un nouveau type, utilisable avec `raise GardenError("...")` et `except GardenError as e:` ; `ValueError`, `TypeError`… sont elles-mêmes des classes qui héritent d'`Exception`.
+- [ ] **125. Pourquoi en créer** : une erreur « métier » (`PlantError`) dit tout de suite d'où vient le problème, là où une `ValueError` peut venir de n'importe où ; on peut l'attraper sans risquer d'attraper par erreur une `ValueError` d'un autre code.
+- [ ] **126. Message par défaut** : `def __init__(self, message: str = "Unknown plant error") -> None:` puis `super().__init__(message)` ; `raise PlantError()` → message par défaut, `raise PlantError("...")` → message donné ; sans `super().__init__(message)`, `{e}` n'affiche plus le message.
+- [ ] **127. Hiérarchie d'erreurs** : `Exception → GardenError → PlantError / WaterError` ; parent défini **avant** les enfants dans le fichier.
+- [ ] **128. Attraper le parent attrape les enfants** : une `PlantError` *est une* `GardenError` (héritage) → `except GardenError` attrape `PlantError` et `WaterError` ; c'est pour ça qu'`except Exception` attrape presque tout et qu'on range les `except` de l'enfant vers le parent.
+- [ ] **129. Séparer lever et attraper** : la fonction qui détecte le problème fait seulement le `raise` (sans `try`) ; c'est l'appelant qui met l'appel dans un `try` et choisit quoi attraper (type précis ou parent) ; si la fonction attrape elle-même son erreur, celle-ci ne remonte jamais.
+- [ ] **130. Où ranger le `raise`** : dans une fonction libre (logique du jardin), pas dans la classe d'exception (qui décrit seulement l'erreur) ; comme `int()` lève `ValueError` sans être rangée dedans.
