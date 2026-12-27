@@ -214,3 +214,32 @@ Notions du module, exercice par exercice (à développer plus tard). Fil rouge :
 - [ ] **105. Fonction libre** : fonction hors de toute classe, appelée `fonction(objet)` et non `objet.fonction()`.
 - [ ] **106. Polymorphisme** : même appel (`plant.display_stats()`), comportement différent selon l'objet ; pas besoin d'`isinstance`.
 - [ ] **107. Méthode publique de délégation** : `display_stats()` donne accès au privé `_stats` sans le toucher depuis l'extérieur.
+
+## Module 42 — Python-M02 (Garden Guardian)
+
+Gestion des erreurs (exceptions), exercice par exercice. Fil rouge : un jardin connecté dont les données de capteurs peuvent être invalides ; le programme ne doit **jamais planter**.
+
+### ex0 — Attraper une erreur
+
+- [ ] **108. Exception** : erreur levée par Python pendant l'exécution (ex. `int("abc")` → `ValueError: invalid literal for int() with base 10: 'abc'`) ; non attrapée, elle affiche un **Traceback** et **arrête tout le programme**.
+- [ ] **109. `try` / `except`** : `try:` contient le code risqué ; si une erreur survient, Python saute directement dans `except ValueError:` (le reste du `try` est ignoré) puis le programme **continue** après le bloc.
+- [ ] **110. `except ... as e`** : `e` contient l'erreur attrapée ; `print(f"Erreur : {e}")` affiche son message ; `except Exception:` attrape presque toutes les erreurs, mieux vaut viser le type précis (`ValueError`).
+
+### ex1 — Lever une erreur soi-même
+
+- [ ] **111. `raise`** : `raise ValueError("message")` déclenche une erreur volontairement, quand la donnée est techniquement valide mais refusée par nos règles (ex. `"100"` se convertit, mais 100 °C est trop chaud pour une plante).
+- [ ] **112. `raise` coupe la fonction** : comme un `return`, il arrête la fonction immédiatement (les lignes suivantes, `return` compris, ne s'exécutent pas) ; l'erreur remonte jusqu'au `except` de l'appelant, ou fait planter le programme s'il n'y en a pas.
+- [ ] **113. Valider avec des `if` + `raise`** : tester chaque cas invalide (`if n < 0: raise ...`, `if n > 40: raise ...`), puis `return n` à la fin : on n'y arrive que si tout est bon ; comparer avec `<` / `>` (bornes incluses) plutôt que `range(0, 40)` qui exclut 40.
+- [ ] **114. Choisir le type d'exception** : `ValueError` = bon type mais mauvaise valeur ; en réutilisant le même type, un seul `except ValueError as e` attrape à la fois l'erreur de `int()` et les nôtres ; message clair via f-string (`f"{n}°C is too hot for plants (max 40°C)"`).
+
+### ex2 — Les différents types d'erreurs
+
+- [ ] **115. Types d'exceptions courants** : `ValueError` (bon type, mauvaise valeur : `int("abc")`), `ZeroDivisionError` (`5 / 0`), `FileNotFoundError` (`open("/fichier/inexistant")`), `TypeError` (types incompatibles : `"4" + 5`) ; chaque type indique **ce qui** s'est mal passé, pour pouvoir réagir différemment selon le cas.
+- [ ] **116. Plusieurs `except` pour un seul `try`** : Python les teste dans l'ordre et n'exécute que le **premier** qui correspond (comme `if` / `elif`) ; chaque `except` vise un seul type, donc on sait lequel on a attrapé sans `type()` (`print(f"Caught ValueError: {e}")`).
+- [ ] **117. Un `except` pour plusieurs types** : `except (ValueError, TypeError) as e:` (tuple entre parenthèses) → même traitement pour plusieurs erreurs ; mais on ne sait plus laquelle c'était.
+- [ ] **118. Ordre des `except`** : `except Exception` attrape (presque) tout ; placé en premier, il intercepte toutes les erreurs et les `except` suivants ne servent plus jamais → toujours du plus précis au plus général.
+- [ ] **119. Code après l'appel dans le `try`** : `try: f()` puis `print("OK")` → le `print` ne s'exécute que si `f()` n'a levé aucune erreur (sinon Python saute directement au `except`).
+- [ ] **120. Expression seule sur une ligne** : `5 / 0` ou `int("abc")` sans `n =` est valide ; utile pour déclencher une erreur sans variable inutile (évite aussi que mypy se plaigne d'une variable qui change de type).
+- [ ] **121. Message selon l'ordre des opérandes** : `"4" + 5` → `can only concatenate str (not "int") to str` ; `5 + "4"` → `unsupported operand type(s) for +: 'int' and 'str'` ; c'est l'opérande de gauche qui « décide » de l'opération.
+- [ ] **122. mypy vs exécution** : mypy détecte `"4" + 5` **avant** de lancer le programme (analyse statique), Python seulement en exécutant la ligne ; ici l'erreur mypy est gardée exprès car le but est de provoquer le `TypeError`.
+- [ ] **123. Variable de boucle** : dans `for number in operations:`, c'est `number` qui prend chaque élément, `operations` reste la liste entière ; `_` seulement si la variable ne sert pas ; nom au pluriel pour la liste, au singulier pour l'élément.
